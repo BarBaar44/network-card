@@ -1,0 +1,46 @@
+# Minimal: the UniFi Network and AdGuard Home integrations with their default entity ids.
+type: custom:network-card
+
+---
+# Full example with generic names. A second AdGuard server that also answers slow
+# lookups that are never blocked gets its own slow threshold.
+type: custom:network-card
+name: Home network
+line_speed: 1000
+busy_above: 30
+slow_above: 1000
+latency_above: 50
+load_above: 1
+entities:
+  download: sensor.dream_machine_pro_port_9_rx
+  upload: sensor.dream_machine_pro_port_9_tx
+  dns_queries: sensor.adguard_dns_queries
+  dns_blocked: sensor.adguard_dns_queries_blocked
+  dns_ratio: sensor.adguard_dns_blocked
+servers:
+  - name: AdGuard 1
+    queries: sensor.adguard_home_dns_queries
+    blocked: sensor.adguard_home_dns_queries_blocked
+    ratio: sensor.adguard_home_dns_queries_blocked_ratio
+    speed: sensor.adguard_home_average_processing_speed
+    protection: switch.adguard_home_protection
+    filtering: switch.adguard_home_filtering
+  - name: AdGuard 2
+    slow_above: 3000
+    queries: sensor.adguard_home_dns_queries_2
+    blocked: sensor.adguard_home_dns_queries_blocked_2
+    ratio: sensor.adguard_home_dns_queries_blocked_ratio_2
+    speed: sensor.adguard_home_average_processing_speed_2
+    protection: switch.adguard_home_protection_2
+    filtering: switch.adguard_home_filtering_2
+loads:
+  - name: HA
+    entity: sensor.load_1m
+  - name: Server 1
+    entity: sensor.server_1_cpu_load
+  - name: Server 2
+    entity: sensor.server_2_cpu_load
+    color: "#ffb74d"
+grid_options:
+  columns: 12
+  rows: 3

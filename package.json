@@ -1,0 +1,11 @@
+{
+  "name": "network-card",
+  "private": true,
+  "description": "Development only: tests for network-card.js. The card itself has no dependencies.",
+  "scripts": {
+    "test": "node tests/network-card.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.0"
+  }
+}
